@@ -1,0 +1,6 @@
+{
+  "name": "xorath-universe",
+  "private": true,
+  "type": "module",
+  "dependencies": {"virtax":"0.1.16"}
+}

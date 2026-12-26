@@ -1,0 +1,30 @@
+Python 3.12.3
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+seven-7ce6fbf60c ['Dec 25 23:15:32 2026 GMT', 'Dec 25 23:40:27 2026 GMT'] {"coverage": 64, "shorter": 42, "minimum": 4, "witnesses": [["send", "lost", "upgrade", "retry"]], "failures": 4, "restores": 132, "repeat": "DOUBLE_DEBIT", "repair": "REPLAY"}
+test_match_live_capture (test_inventory.Inventory.test_match_live_capture) ... ok
+test_foreign_ack_rejected (test_minimum.ClientTests.test_foreign_ack_rejected) ... ok
+test_no_unprompted_retry (test_minimum.ClientTests.test_no_unprompted_retry) ... ok
+test_repair_uses_business_order (test_minimum.ClientTests.test_repair_uses_business_order) ... ok
+test_different_state (test_minimum.RecordedTests.test_different_state) ... ok
+test_disk_reuse (test_minimum.RecordedTests.test_disk_reuse) ... ok
+test_dropped_journal (test_minimum.RecordedTests.test_dropped_journal) ... ok
+test_fake_http (test_minimum.RecordedTests.test_fake_http) ... ok
+test_fake_repair (test_minimum.RecordedTests.test_fake_repair) ... ok
+test_forged_ack (test_minimum.RecordedTests.test_forged_ack) ... ok
+test_hidden_debit (test_minimum.RecordedTests.test_hidden_debit) ... ok
+test_independent_exhaustion (test_minimum.RecordedTests.test_independent_exhaustion) ... ok
+test_missing_cleanup (test_minimum.RecordedTests.test_missing_cleanup) ... ok
+test_missing_replaced_with_duplicate (test_minimum.RecordedTests.test_missing_replaced_with_duplicate) ... ok
+test_mixed_cashier (test_minimum.RecordedTests.test_mixed_cashier) ... ok
+test_node_not_ready (test_minimum.RecordedTests.test_node_not_ready) ... ok
+test_omitted_empty_run (test_minimum.RecordedTests.test_omitted_empty_run) ... ok
+test_provider_database_changed (test_minimum.RecordedTests.test_provider_database_changed) ... ok
+test_recompute (test_minimum.RecordedTests.test_recompute) ... ok
+test_renamed_payload (test_minimum.RecordedTests.test_renamed_payload) ... ok
+test_vm_reuse (test_minimum.RecordedTests.test_vm_reuse) ... ok
+test_wrong_point (test_minimum.RecordedTests.test_wrong_point) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.135s
+
+OK

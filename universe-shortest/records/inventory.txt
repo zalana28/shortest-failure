@@ -1,0 +1,14 @@
+Fri Dec 25 23:18:40 UTC 2026
+ID                        NAME                                                            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_92b32359fe12cc43b41d  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-primary-server          oci   running  2     3 GiB   worker-0
+mch_4a9f6cee4ba55da25aee  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-primary-worker          oci   running  2     2 GiB   worker-0
+mch_6a1d055fbe0705f29643  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-cashier                 oci   running  1     1 GiB   worker-0
+mch_cb95f99d5f8b3e8aedbd  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-16-worker  oci   running  2     2 GiB   worker-0
+mch_b4b2f46b02677f6cbfb1  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-63-worker  oci   running  2     2 GiB   worker-0
+mch_c0551dedcfd6442f49d3  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-33-server  oci   running  2     3 GiB   worker-0
+mch_ba5d71c994a9d28e555d  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-16-server  oci   running  2     3 GiB   worker-0
+mch_3dc2383593cf6743f395  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-33-worker  oci   running  2     2 GiB   worker-0
+mch_5ee422ca38f9b55be676  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-trial-search-63-server  oci   running  2     3 GiB   worker-0
+ID                        NAME                                                  MACHINE                   KIND  READY
+pnt_fd7a728f522665ade1d1  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-point-worker  mch_4a9f6cee4ba55da25aee  oci   yes
+pnt_a1226af782ee79598568  ub-8fe91b4c-7a10-4662-bc69-465bd7825be4-point-server  mch_92b32359fe12cc43b41d  oci   yes

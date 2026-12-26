@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Small operator entry point for the Boxd edition. Never creates a Boxd machine."""
+
+import argparse
+import json
+import os
+import re
+import secrets
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+from stamps import commit, seal
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+sys.dont_write_bytecode = True
+
+
+def remote(command):
+    outer = "cd /tmp/xorath && ./inner " + shlex.quote(
+        "set -eu;cd lab;source ./env;cd busy;" + command
+    )
+    return [
+        "boxd",
+        "machine",
+        "exec",
+        os.environ["U_ID"],
+        "--region",
+        "fra",
+        "--timeout",
+        "900",
+        "--",
+        "bash",
+        "-lc",
+        outer,
+    ]
+
+
+def validate_host():
+    h = json.loads(
+        subprocess.check_output(
+            ["boxd", "machine", "get", os.environ["U_ID"], "--region", "fra", "--json"]
+        )
+    )
+    if not (
+        h["id"] == os.environ["U_ID"]
+        and h.get("delete_after")
+        and h.get("ssh_disabled")
+        and re.fullmatch(r"xorath-universe-[a-z0-9]{6,16}", h["name"])
+    ):
+        raise SystemExit("Expected disposable, TTL-limited Boxd host")
+
+
+def live():
+    tag = "seven-" + secrets.token_hex(5)
+    folder = Path("runs") / tag
+    anchor = commit(folder, tag)
+    print("Boxd run", tag, flush=True)
+    import base64
+    import gzip
+    import time
+
+    cmd = f"node cluster.mjs {tag} {anchor} >{tag}.log 2>&1; echo $? >{tag}.exit"
+    subprocess.run(
+        remote("nohup bash -c " + shlex.quote(cmd) + " </dev/null >/dev/null 2>&1 &"),
+        check=True,
+    )
+    deadline = time.monotonic() + 3050
+    while True:
+        if time.monotonic() >= deadline:
+            raise TimeoutError(tag)
+        time.sleep(15)
+        status = subprocess.run(
+            remote(f"tail -2 {tag}.log; test ! -e {tag}.exit || cat {tag}.exit"),
+            capture_output=True,
+            text=True,
+        )
+        if status.returncode:
+            continue
+        lines = status.stdout.splitlines()
+        print(*lines, sep="\n", flush=True)
+        if lines and lines[-1].isdigit():
+            rc = int(lines[-1])
+            break
+    data = gzip.decompress(
+        base64.b64decode(
+            subprocess.check_output(remote(f"gzip -c {tag}.json |base64 -w0"))
+        )
+    )
+    r = json.loads(data)
+    if r["tag"] != tag:
+        raise ValueError("wrong run")
+    (folder / "receipt.json").write_bytes(data)
+    seal(folder)
+    if rc:
+        raise SystemExit("Controller failed. Saved failed run " + tag)
+    return verify([folder])
+
+
+def verify(paths):
+    if not paths:
+        raise SystemExit("No evidence directories supplied")
+    return subprocess.run(
+        [sys.executable, "-B", "verify.py", *paths], check=False
+    ).returncode
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("verb", choices=["prepare", "prove", "close"])
+    p.add_argument("folder", type=Path, nargs="?")
+    p.add_argument("--live", action="store_true")
+    a = p.parse_args()
+    if a.verb == "prove" and not a.live:
+        return verify([a.folder] if a.folder else sorted(Path("evidence").glob("*-*/")))
+    if not a.live or a.folder:
+        p.error("Use --live without a folder for host operations")
+    validate_host()
+    if a.verb == "close":
+        subprocess.run(remote("node cache.mjs close"), check=True)
+        return 0
+    if a.verb == "prepare":
+        subprocess.run(["bash", "lab/provision.sh"], check=True)
+        subprocess.run(["bash", "lab/setup-kube.sh", "k3s-node"], check=True)
+        return 0
+    subprocess.run(["bash", "lab/send.sh"], check=True)
+    return live()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

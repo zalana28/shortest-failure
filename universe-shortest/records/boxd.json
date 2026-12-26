@@ -1,0 +1,15 @@
+{
+  "source": "Operator summary of Boxd CLI output",
+  "host_sha256": "3bf72eeae333c2e2ead954a8404313ce279d1770a40eb9a85615fffbdedfef7e",
+  "shape": "8 vCPU \u00b7 32 GiB",
+  "region": "fra",
+  "before": 3,
+  "after": 3,
+  "same_name_region_pairs": true,
+  "lab_absent": true,
+  "usage": {
+    "complete": false,
+    "cost_micro": 213443,
+    "currency": "usd"
+  }
+}
